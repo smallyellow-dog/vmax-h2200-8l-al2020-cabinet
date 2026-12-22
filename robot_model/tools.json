@@ -1,0 +1,33 @@
+{
+  "status": "Estimated, not weighed. Base level. Frame link7. No separate bracket or cable mass. Camera COM approximated by bounding box center.",
+  "source": "scene_mobile.xml link7 + symmetric gripper links; D435 nominal https://support.realsenseai.com/hc/en-us/community/posts/19069743039891-Weight-of-Depth-Cameras",
+  "link7_replacement": [
+    {
+      "name": "link7 and gripper base, MJCF",
+      "kg": 0.497712,
+      "com_m": [
+        0.0334426,
+        0.00319745,
+        0.00506603
+      ]
+    },
+    {
+      "name": "both fingers, combined centroid at symmetric opening",
+      "kg": 0.05,
+      "com_m": [
+        0.124107,
+        -3.1e-7,
+        -0.02350032
+      ]
+    },
+    {
+      "name": "D435",
+      "kg": 0.075,
+      "com_m": [
+        0.0751,
+        -0.0732,
+        -0.0235
+      ]
+    }
+  ]
+}

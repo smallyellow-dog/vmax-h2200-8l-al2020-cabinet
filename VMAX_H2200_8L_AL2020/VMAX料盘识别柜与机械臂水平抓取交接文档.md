@@ -26,6 +26,7 @@
 | 夹爪与手柄设计 | [设计说明](../sim_reports/gripper_tray_design.md)、[设计图](../sim_reports/design_blueprint.svg) | 夹取界面、指垫与手柄尺寸 |
 | STL 参考件 | [左指](../sim_reports/gripper_finger_left_v1.stl)、[右指](../sim_reports/gripper_finger_right_v1.stl)、[双指](../sim_reports/gripper_finger_pair_v1.stl)、[手柄](../sim_reports/tray_handle_v1.stl) | V1 夹爪及手柄参考几何 |
 | MuJoCo 整机仿真 | [带载验证报告](../sim_reports/sim_verify/mujoco_height_verify_report.md)、[扫描数据（JSON）](../sim_reports/sim_verify/sim_sweep_results.json) | 整机动力学、碰撞与带载估重力臂验证 |
+| 机器人本体模型源文件 | [nero.urdf](../robot_model/nero.urdf)、[tools.json](../robot_model/tools.json)、[scene_mobile.xml](../robot_model/nero-mobile-manipulation/scene_mobile.xml)、[models/](../robot_model/nero-mobile-manipulation/models) | 单臂 URDF、工具质量配置与 MuJoCo 整机 XML 及全部 32 个网格资源（可直接加载仿真） |
 
 ---
 

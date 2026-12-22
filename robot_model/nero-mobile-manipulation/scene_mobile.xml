@@ -1,0 +1,409 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="dual_nero_mobile_pick_carry_place">
+  <compiler angle="radian" meshdir="." autolimits="true" />
+  <option integrator="implicitfast" cone="elliptic" impratio="10" gravity="0 0 -9.81" timestep=".002" jacobian="dense" />
+  <default>
+    <default class="nero">
+      <joint frictionloss="0.3" armature="0.005" />
+      <position inheritrange="1" forcerange="-100 100" />
+      <default class="finger">
+        <joint frictionloss="0" type="slide" />
+        <position forcerange="-10 10" />
+      </default>
+      <default class="visual">
+        <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" />
+      </default>
+      <default class="collision">
+        <geom group="3" type="capsule" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="nero_black" rgba="0.008 0.008 0.008 1" />
+    <material name="nero_gray" rgba="0.72 0.72 0.72 1" />
+    <material name="nero_light_gray" rgba="0.85 0.85 0.85 1" />
+    <material name="nero_red" rgba="1 0 0.00142 1" />
+    <material name="gripper_black" rgba="0 0 0 1" />
+    <material name="gripper_gray" rgba="0.11765 0.11765 0.11765 1" />
+    <material name="gripper_white" rgba="0.98 0.98 0.98 1" />
+    <mesh name="base_link" file="models/nero/assets/base_link.obj" />
+    <mesh name="link1" file="models/nero/assets/link1.obj" />
+    <mesh name="link2" file="models/nero/assets/link2.obj" />
+    <mesh name="link3" file="models/nero/assets/link3.obj" />
+    <mesh name="link4" file="models/nero/assets/link4.obj" />
+    <mesh name="link5" file="models/nero/assets/link5.obj" />
+    <mesh name="link6" file="models/nero/assets/link6.obj" />
+    <mesh name="link7" file="models/nero/assets/link7.obj" />
+    <mesh name="gripper_flange" content_type="model/stl" file="models/nero/assets/gripper_flange.stl" />
+    <mesh name="gripper_base" content_type="model/stl" file="models/nero/assets/gripper_base.stl" />
+    <mesh name="gripper_link1" content_type="model/stl" file="models/nero/assets/gripper_link1.stl" />
+    <mesh name="gripper_link2" content_type="model/stl" file="models/nero/assets/gripper_link2.stl" />
+    <mesh name="gripper_flange_collision_00" file="models/nero/assets/collision_components/gripper_flange_collision_00.obj" />
+    <mesh name="gripper_flange_collision_01" file="models/nero/assets/collision_components/gripper_flange_collision_01.obj" />
+    <mesh name="gripper_flange_collision_02" file="models/nero/assets/collision_components/gripper_flange_collision_02.obj" />
+    <mesh name="link7_collision_00" file="models/nero/assets/collision_components/link7_collision_00.obj" />
+    <mesh name="link7_collision_01" file="models/nero/assets/collision_components/link7_collision_01.obj" />
+    <mesh name="link7_collision_02" file="models/nero/assets/collision_components/link7_collision_02.obj" />
+    <mesh name="link7_collision_03" file="models/nero/assets/collision_components/link7_collision_03.obj" />
+    <mesh name="link5_collision_00" file="models/nero/assets/collision_components/link5_collision_00.obj" />
+    <mesh name="link5_collision_01" file="models/nero/assets/collision_components/link5_collision_01.obj" />
+    <mesh name="link5_collision_02" file="models/nero/assets/collision_components/link5_collision_02.obj" />
+    <mesh name="link5_collision_03" file="models/nero/assets/collision_components/link5_collision_03.obj" />
+    <mesh name="link5_collision_04" file="models/nero/assets/collision_components/link5_collision_04.obj" />
+    <mesh name="link5_collision_05" file="models/nero/assets/collision_components/link5_collision_05.obj" />
+    <texture name="sky" type="skybox" builtin="gradient" rgb1=".25 .35 .45" rgb2=".05 .08 .12" width="512" height="3072" />
+    <texture name="floor_texture" type="2d" builtin="checker" rgb1=".22 .25 .29" rgb2=".15 .18 .22" width="256" height="256" />
+    <material name="floor_material" texture="floor_texture" texrepeat="3 3" texuniform="true" />
+  </asset>
+  <visual>
+    <headlight diffuse=".8 .8 .8" ambient=".4 .4 .4" specular=".1 .1 .1" />
+    <global offwidth="1600" offheight="1000" azimuth="135" elevation="-15" />
+  </visual>
+  <statistic center=".1 0 1" extent="1.8" />
+  <worldbody>
+    <geom name="floor" type="plane" size="0 0 .05" material="floor_material" contype="2" conaffinity="2" />
+    <light pos="1 -2 3" dir="-.2 .3 -1" directional="true" />
+    <body name="route_base" pos="0 0 0.32052980024">
+      <joint name="drive_x" type="slide" axis="1 0 0" limited="false" armature=".01" />
+      <joint name="drive_y" type="slide" axis="0 1 0" limited="false" armature=".01" />
+      <joint name="drive_yaw" type="hinge" axis="0 0 1" limited="false" armature=".01" />
+      <inertial mass="10" pos="0 0 -0.335529800240" diaginertia=".5 .8 1" />
+      <body name="base_link" pos="0 0 0">
+        <body name="fr_steering_wheel_link" pos="0.25 -0.19 -0.1" quat="1 0 0 0">
+          <body name="fr_wheel_link" pos="0 0 -0.12" quat="1 0 0 0">
+            <inertial pos="0 0 0" mass="8" fullinertia="0.02047 0.02047 0.0324 0 0 0" />
+            <geom type="cylinder" size=".105 .04" euler="1.57079632679 0 0" group="1" contype="0" conaffinity="0" density="0" rgba=".12 .13 .15 1" />
+          </body>
+          <inertial pos="1.8493e-05 1.2713e-06 0.043679" mass="1" fullinertia="0.0063625 0.006363 0.010465 -1.0581e-07 -4.0831e-07 -3.4944e-08" />
+        </body>
+        <body name="fl_steering_wheel_link" pos="0.25 0.19 -0.1" quat="1 0 0 0">
+          <body name="fl_wheel_link" pos="0 0 -0.12" quat="1 0 0 0">
+            <inertial pos="0 0 0" mass="8" fullinertia="0.02047 0.02047 0.0324 0 0 0" />
+            <geom type="cylinder" size=".105 .04" euler="1.57079632679 0 0" group="1" contype="0" conaffinity="0" density="0" rgba=".12 .13 .15 1" />
+          </body>
+          <inertial pos="-0.0017956 -9.6304e-08 0.043642" mass="1" fullinertia="0.0063695 0.006363 0.010458 -2.1067e-08 -0.00016867 -1.0301e-08" />
+        </body>
+        <body name="rl_steering_wheel_link" pos="-0.25 0.19 -0.1" quat="1 0 0 0">
+          <body name="rl_wheel_link" pos="0 0 -0.12" quat="1 0 0 0">
+            <inertial pos="0 0 0" mass="8" fullinertia="0.02047 0.02047 0.0324 0 0 0" />
+            <geom type="cylinder" size=".105 .04" euler="1.57079632679 0 0" group="1" contype="0" conaffinity="0" density="0" rgba=".12 .13 .15 1" />
+          </body>
+          <inertial pos="-0.00017093 6.1255e-08 0.043678" mass="1" fullinertia="0.0063627 0.006363 0.010465 -2.1069e-08 -1.587e-05 9.3201e-09" />
+        </body>
+        <body name="rr_steering_wheel_link" pos="-0.23 -0.206 -0.1" quat="1 0 0 0">
+          <body name="rr_wheel_link" pos="0 0 -0.12" quat="1 0 0 0">
+            <inertial pos="0 0 0" mass="8" fullinertia="0.02047 0.02047 0.0324 0 0 0" />
+            <geom type="cylinder" size=".105 .04" euler="1.57079632679 0 0" group="1" contype="0" conaffinity="0" density="0" rgba=".12 .13 .15 1" />
+          </body>
+          <inertial pos="0 0 0" mass="1" fullinertia="0.01 0.01 0.01 0 0 0" />
+        </body>
+        <body name="box_link" pos="0 0 0" quat="1 0 0 0">
+          <body name="front_camera_link" pos="0.35679 0 0.15819" quat="0.944508872232 -0.052057244424 0.323953506964 0.0157212882063">
+            <inertial pos="-0.011443 0.0003607 -0.0012124" mass="0.020053" fullinertia="1.1182e-05 2.2729e-06 1.0081e-05 2.589e-09 5.6552e-08 -6.7447e-07" />
+            <geom name="front_camera_link_collision" type="box" group="3" density="0" rgba=".4 .6 .8 0" pos="-0.0104458735441 0.000419268384576 -0.00570872379467" size="0.0111501726205 0.0400244053453 0.0204302971251" />
+            <geom type="box" pos="-0.0104458735441 0.000419268384576 -0.00570872379467" size="0.0111501726205 0.0400244053453 0.0204302971251" group="1" contype="0" conaffinity="0" density="0" rgba=".37 .41 .47 1" />
+          </body>
+          <body name="lidar_link" pos="0.31755 0 0.036188" quat="0.994851055915 -0.0174153421105 0.0998338229547 0.00113586875104">
+            <inertial pos="-0.0022133 -0.00090659 0.025996" mass="0.048617" fullinertia="1.0358e-05 1.0387e-05 1.7919e-05 9.2377e-09 -2.6386e-07 -2.6377e-07" />
+            <geom name="lidar_link_collision" type="box" group="3" density="0" rgba=".4 .6 .8 0" pos="-0.00424427725375 3.48687171935e-06 0.0254703727551" size="0.036614978686 0.0323732867837 0.0312593090348" />
+            <geom type="box" pos="-0.00424427725375 3.48687171935e-06 0.0254703727551" size="0.036614978686 0.0323732867837 0.0312593090348" group="1" contype="0" conaffinity="0" density="0" rgba=".37 .41 .47 1" />
+          </body>
+          <body name="lifting_link" pos="0.22448 0 1.1147" quat="1 0 0 0">
+            <joint name="lifting_joint" type="slide" axis="0 0 1" range="-0.6 0" damping="0" armature=".01" actuatorfrcrange="-100 100" />
+            <body name="top_camera_link" pos="0.16194 0 0.29838" quat="0.999658013914 0.0248563958292 0.000201964467197 -0.00812243896247">
+              <inertial pos="-0.011443 2.4833e-05 -0.0012615" mass="0.020053" fullinertia="1.1181e-05 2.2587e-06 1.0097e-05 1.204e-07 4.9068e-08 5.7637e-07" />
+              <geom name="top_camera_link_collision" type="box" group="3" density="0" rgba=".4 .6 .8 0" pos="-0.0304146322887 -0.000526703894138 -0.00703639630228" size="0.0315694895107 0.0401833616197 0.0200631739572" />
+              <geom type="box" pos="-0.0304146322887 -0.000526703894138 -0.00703639630228" size="0.0315694895107 0.0401833616197 0.0200631739572" group="1" contype="0" conaffinity="0" density="0" rgba=".37 .41 .47 1" />
+            </body>
+            <inertial pos="0.071327 0.00032985 0.10599" mass="0.47066" fullinertia="0.010952 0.0018329 0.010201 -5.2124e-06 -0.00046317 -4.6428e-06" />
+            <geom name="left_original_mount_collision" type="box" group="3" density="0" rgba=".4 .6 .8 0" pos="0.1465 0.306 0.123392975" size=".05236 .05 .012" />
+            <geom name="left_support_brace" type="capsule" group="3" density="0" rgba=".4 .6 .8 0" fromto="0.045 0 -0.05 0.145 0.306 0.108" size=".01" />
+            <geom name="right_original_mount_collision" type="box" group="3" density="0" rgba=".4 .6 .8 0" pos="0.1465 -0.306 0.123392975" size=".05236 .05 .012" />
+            <geom name="right_support_brace" type="capsule" group="3" density="0" rgba=".4 .6 .8 0" fromto="0.045 0 -0.05 0.145 -0.306 0.108" size=".01" />
+            <geom name="lift_carriage_collision" type="box" group="3" density="0" rgba=".4 .6 .8 0" pos=".048 0 .025" size=".045 .05 .10" />
+            <geom name="camera_pole_collision" type="box" group="3" density="0" rgba=".4 .6 .8 0" pos=".0825 0 .2706" size=".008 .02 .1337" />
+            <body name="left_mount_frame" pos="0.144 0.306 0.1408929893">
+              <geom name="left_adapter_visual" type="box" pos="-0.0145 0 -0.002" size="0.058 0.044 0.002" rgba=".5 .55 .6 1" group="1" density="0" contype="0" conaffinity="0" />
+              <geom name="left_adapter_collision" type="box" group="3" density="0" rgba=".4 .6 .8 0" pos="-0.0145 0 -0.002" size="0.058 0.044 0.002" />
+              <body name="left_base_link" childclass="nero" pos="0 0 0">
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="base_link" material="nero_black" />
+                <geom type="mesh" mesh="base_link" group="3" rgba="0 0 0 0" />
+                <body name="left_link1" pos="0 0 0.138">
+                  <inertial pos="-0.000768106 -5.71803e-05 -0.00686373" quat="0.998496 0.0243284 -0.0474034 0.0129308" mass="0.767105" diaginertia="0.000668361 0.000545022 0.000513619" />
+                  <joint name="left_joint1" pos="0 0 0" axis="0 0 1" range="-2.70526 2.70526" actuatorfrcrange="-100 100" />
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link1" material="nero_black" />
+                  <geom type="mesh" mesh="link1" group="3" rgba="0 0 0 0" />
+                  <body name="left_link2" quat="1.89469e-08 1.89469e-08 0.707107 -0.707107">
+                    <inertial pos="0.000796867 -0.0789033 0.00111849" quat="0.724173 0.689546 -0.00281155 -0.00963045" mass="0.693819" diaginertia="0.00201137 0.00182229 0.000632162" />
+                    <joint name="left_joint2" pos="0 0 0" axis="0 0 1" range="-1.74 1.74" actuatorfrcrange="-100 100" />
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link2" material="nero_gray" />
+                    <geom type="mesh" mesh="link2" group="3" rgba="0 0 0 0" />
+                    <body name="left_link3" pos="0 -0.31 0" quat="-1.37922e-08 1.37922e-08 -0.707107 0.707107">
+                      <inertial pos="0.000145134 -0.00121379 -0.0486114" quat="0.999978 -0.00572699 -0.000503892 -0.00336231" mass="0.672465" diaginertia="0.0034323 0.00338703 0.000288126" />
+                      <joint name="left_joint3" pos="0 0 0" axis="0 0 1" range="-2.75 2.75" actuatorfrcrange="-100 100" />
+                      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link3" material="nero_black" />
+                      <geom type="mesh" mesh="link3" group="3" rgba="0 0 0 0" />
+                      <body name="left_link4" quat="-1.37922e-08 1.37922e-08 -0.707107 0.707107">
+                        <inertial pos="-0.000313346 -0.0567519 0.000760561" quat="0.743967 0.668141 -0.00555621 -0.00837616" mass="0.484514" diaginertia="0.000503972 0.000403451 0.00023296" />
+                        <joint name="left_joint4" pos="0 0 0" axis="0 0 1" range="-1.01 2.14" actuatorfrcrange="-100 100" />
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link4" material="nero_gray" />
+                        <geom type="mesh" mesh="link4" group="3" rgba="0 0 0 0" />
+                        <body name="left_link5" pos="0 -0.27001 0" quat="0.5 0.5 -0.5 0.5">
+                          <inertial pos="0.00265591 0.00201196 -0.116209" quat="0.994383 -0.0299767 0.0135244 0.100607" mass="0.583684" diaginertia="0.000897188 0.000859677 0.000214923" />
+                          <joint name="left_joint5" pos="0 0 0" axis="0 0 1" range="-2.75 2.75" actuatorfrcrange="-100 100" />
+                          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link5" material="nero_gray" />
+                          <geom type="mesh" mesh="link5_collision_00" group="3" rgba="0.7 0.3 0.1 0" name="left_link5_collision_00" density="0" />
+                          <geom type="mesh" mesh="link5_collision_01" group="3" rgba="0.7 0.3 0.1 0" name="left_link5_collision_01" density="0" />
+                          <geom type="mesh" mesh="link5_collision_02" group="3" rgba="0.7 0.3 0.1 0" name="left_link5_collision_02" density="0" />
+                          <geom type="mesh" mesh="link5_collision_03" group="3" rgba="0.7 0.3 0.1 0" name="left_link5_collision_03" density="0" />
+                          <geom type="mesh" mesh="link5_collision_04" group="3" rgba="0.7 0.3 0.1 0" name="left_link5_collision_04" density="0" />
+                          <geom type="mesh" mesh="link5_collision_05" group="3" rgba="0.7 0.3 0.1 0" name="left_link5_collision_05" density="0" />
+                          <body name="left_link6" quat="0.5 0.5 -0.5 0.5">
+                            <inertial pos="9.50151e-05 0.00107831 -0.00019111" quat="0.708463 0.705104 -0.0268147 0.0137484" mass="0.314041" diaginertia="6.02857e-05 5.75589e-05 4.69904e-05" />
+                            <joint name="left_joint6" pos="0 0 0" axis="0 0 1" range="-0.73 0.95" actuatorfrcrange="-100 100" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link6" material="nero_black" />
+                            <geom type="mesh" mesh="link6" group="3" rgba="0 0 0 0" />
+                            <body name="left_link7" pos="0 -0.0235 0" quat="0.707107 0.707107 0 0">
+                              <inertial pos="0.0334426 0.00319745 0.00506603" quat="0.515963 0.52091 0.390879 0.556462" mass="0.497712" diaginertia="0.00106912 0.000845049 0.000513009" />
+                              <joint name="left_joint7" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708" actuatorfrcrange="-100 100" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link7" material="nero_black" />
+                              <geom type="mesh" mesh="link7_collision_00" group="3" rgba="0.7 0.3 0.1 0" name="left_link7_collision_00" density="0" />
+                              <geom type="mesh" mesh="link7_collision_01" group="3" rgba="0.7 0.3 0.1 0" name="left_link7_collision_01" density="0" />
+                              <geom type="mesh" mesh="link7_collision_02" group="3" rgba="0.7 0.3 0.1 0" name="left_link7_collision_02" density="0" />
+                              <geom type="mesh" mesh="link7_collision_03" group="3" rgba="0.7 0.3 0.1 0" name="left_link7_collision_03" density="0" />
+                              <geom pos="0.032 0 -0.0235" quat="0.499998 -0.5 0.500002 -0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="gripper_flange" />
+                              <geom pos="0.032 0 -0.0235" quat="0.499998 -0.5 0.500002 -0.5" type="mesh" mesh="gripper_flange_collision_00" name="left_gripper_flange_collision_00" density="0" group="3" rgba="0.7 0.3 0.1 0" />
+                              <geom pos="0.032 0 -0.0235" quat="0.499998 -0.5 0.500002 -0.5" type="mesh" mesh="gripper_flange_collision_01" name="left_gripper_flange_collision_01" density="0" group="3" rgba="0.7 0.3 0.1 0" />
+                              <geom pos="0.032 0 -0.0235" quat="0.499998 -0.5 0.500002 -0.5" type="mesh" mesh="gripper_flange_collision_02" name="left_gripper_flange_collision_02" density="0" group="3" rgba="0.7 0.3 0.1 0" />
+                              <geom pos="0.0375 -2.02026e-08 -0.0235" quat="0.499998 -0.5 0.500002 -0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="gripper_base" />
+                              <geom pos="0.0375 -2.02026e-08 -0.0235" quat="0.499998 -0.5 0.500002 -0.5" type="mesh" mesh="gripper_base" />
+                              <body name="left_gripper_link1" pos="0.1733 -5.19024e-07 -0.0235005" quat="-1.27026e-06 0.707108 0.707105 -1.30815e-06">
+                                <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.477798 0.572974 -0.518028 0.418398" mass="0.025" diaginertia="7.74531e-05 7.36783e-05 5.0886e-06" />
+                                <joint name="left_gripper_joint1" pos="0 0 0" axis="0 0 1" type="slide" range="0 0.05" actuatorfrcrange="-10 10" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="gripper_link1" />
+                                <geom type="mesh" mesh="gripper_link1" />
+                              </body>
+                              <body name="left_gripper_link2" pos="0.1733 -5.19024e-07 -0.0235005" quat="0.707105 -1.30815e-06 1.30815e-06 -0.707108">
+                                <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.477798 0.572974 -0.518028 0.418398" mass="0.025" diaginertia="7.74531e-05 7.36783e-05 5.0886e-06" />
+                                <joint name="left_gripper_joint2" pos="0 0 0" axis="0 0 -1" type="slide" range="-0.05 0" actuatorfrcrange="-10 10" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="gripper_link2" />
+                                <geom type="mesh" mesh="gripper_link2" />
+                              </body>
+                              <site name="left_tcp" pos=".1733 0 -.0235" size=".008" rgba=".1 .5 1 1" />
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="right_mount_frame" pos="0.144 -0.306 0.1408929893">
+              <geom name="right_adapter_visual" type="box" pos="-0.0145 0 -0.002" size="0.058 0.044 0.002" rgba=".5 .55 .6 1" group="1" density="0" contype="0" conaffinity="0" />
+              <geom name="right_adapter_collision" type="box" group="3" density="0" rgba=".4 .6 .8 0" pos="-0.0145 0 -0.002" size="0.058 0.044 0.002" />
+              <body name="right_base_link" childclass="nero" pos="0 0 0">
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="base_link" material="nero_black" />
+                <geom type="mesh" mesh="base_link" group="3" rgba="0 0 0 0" />
+                <body name="right_link1" pos="0 0 0.138">
+                  <inertial pos="-0.000768106 -5.71803e-05 -0.00686373" quat="0.998496 0.0243284 -0.0474034 0.0129308" mass="0.767105" diaginertia="0.000668361 0.000545022 0.000513619" />
+                  <joint name="right_joint1" pos="0 0 0" axis="0 0 1" range="-2.70526 2.70526" actuatorfrcrange="-100 100" />
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link1" material="nero_black" />
+                  <geom type="mesh" mesh="link1" group="3" rgba="0 0 0 0" />
+                  <body name="right_link2" quat="1.89469e-08 1.89469e-08 0.707107 -0.707107">
+                    <inertial pos="0.000796867 -0.0789033 0.00111849" quat="0.724173 0.689546 -0.00281155 -0.00963045" mass="0.693819" diaginertia="0.00201137 0.00182229 0.000632162" />
+                    <joint name="right_joint2" pos="0 0 0" axis="0 0 1" range="-1.74 1.74" actuatorfrcrange="-100 100" />
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link2" material="nero_gray" />
+                    <geom type="mesh" mesh="link2" group="3" rgba="0 0 0 0" />
+                    <body name="right_link3" pos="0 -0.31 0" quat="-1.37922e-08 1.37922e-08 -0.707107 0.707107">
+                      <inertial pos="0.000145134 -0.00121379 -0.0486114" quat="0.999978 -0.00572699 -0.000503892 -0.00336231" mass="0.672465" diaginertia="0.0034323 0.00338703 0.000288126" />
+                      <joint name="right_joint3" pos="0 0 0" axis="0 0 1" range="-2.75 2.75" actuatorfrcrange="-100 100" />
+                      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link3" material="nero_black" />
+                      <geom type="mesh" mesh="link3" group="3" rgba="0 0 0 0" />
+                      <body name="right_link4" quat="-1.37922e-08 1.37922e-08 -0.707107 0.707107">
+                        <inertial pos="-0.000313346 -0.0567519 0.000760561" quat="0.743967 0.668141 -0.00555621 -0.00837616" mass="0.484514" diaginertia="0.000503972 0.000403451 0.00023296" />
+                        <joint name="right_joint4" pos="0 0 0" axis="0 0 1" range="-1.01 2.14" actuatorfrcrange="-100 100" />
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link4" material="nero_gray" />
+                        <geom type="mesh" mesh="link4" group="3" rgba="0 0 0 0" />
+                        <body name="right_link5" pos="0 -0.27001 0" quat="0.5 0.5 -0.5 0.5">
+                          <inertial pos="0.00265591 0.00201196 -0.116209" quat="0.994383 -0.0299767 0.0135244 0.100607" mass="0.583684" diaginertia="0.000897188 0.000859677 0.000214923" />
+                          <joint name="right_joint5" pos="0 0 0" axis="0 0 1" range="-2.75 2.75" actuatorfrcrange="-100 100" />
+                          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link5" material="nero_gray" />
+                          <geom type="mesh" mesh="link5_collision_00" group="3" rgba="0.7 0.3 0.1 0" name="right_link5_collision_00" density="0" />
+                          <geom type="mesh" mesh="link5_collision_01" group="3" rgba="0.7 0.3 0.1 0" name="right_link5_collision_01" density="0" />
+                          <geom type="mesh" mesh="link5_collision_02" group="3" rgba="0.7 0.3 0.1 0" name="right_link5_collision_02" density="0" />
+                          <geom type="mesh" mesh="link5_collision_03" group="3" rgba="0.7 0.3 0.1 0" name="right_link5_collision_03" density="0" />
+                          <geom type="mesh" mesh="link5_collision_04" group="3" rgba="0.7 0.3 0.1 0" name="right_link5_collision_04" density="0" />
+                          <geom type="mesh" mesh="link5_collision_05" group="3" rgba="0.7 0.3 0.1 0" name="right_link5_collision_05" density="0" />
+                          <body name="right_link6" quat="0.5 0.5 -0.5 0.5">
+                            <inertial pos="9.50151e-05 0.00107831 -0.00019111" quat="0.708463 0.705104 -0.0268147 0.0137484" mass="0.314041" diaginertia="6.02857e-05 5.75589e-05 4.69904e-05" />
+                            <joint name="right_joint6" pos="0 0 0" axis="0 0 1" range="-0.73 0.95" actuatorfrcrange="-100 100" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link6" material="nero_black" />
+                            <geom type="mesh" mesh="link6" group="3" rgba="0 0 0 0" />
+                            <body name="right_link7" pos="0 -0.0235 0" quat="0.707107 0.707107 0 0">
+                              <inertial pos="0.0334426 0.00319745 0.00506603" quat="0.515963 0.52091 0.390879 0.556462" mass="0.497712" diaginertia="0.00106912 0.000845049 0.000513009" />
+                              <joint name="right_joint7" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708" actuatorfrcrange="-100 100" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link7" material="nero_black" />
+                              <geom type="mesh" mesh="link7_collision_00" group="3" rgba="0.7 0.3 0.1 0" name="right_link7_collision_00" density="0" />
+                              <geom type="mesh" mesh="link7_collision_01" group="3" rgba="0.7 0.3 0.1 0" name="right_link7_collision_01" density="0" />
+                              <geom type="mesh" mesh="link7_collision_02" group="3" rgba="0.7 0.3 0.1 0" name="right_link7_collision_02" density="0" />
+                              <geom type="mesh" mesh="link7_collision_03" group="3" rgba="0.7 0.3 0.1 0" name="right_link7_collision_03" density="0" />
+                              <geom pos="0.032 0 -0.0235" quat="0.499998 -0.5 0.500002 -0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="gripper_flange" />
+                              <geom pos="0.032 0 -0.0235" quat="0.499998 -0.5 0.500002 -0.5" type="mesh" mesh="gripper_flange_collision_00" name="right_gripper_flange_collision_00" density="0" group="3" rgba="0.7 0.3 0.1 0" />
+                              <geom pos="0.032 0 -0.0235" quat="0.499998 -0.5 0.500002 -0.5" type="mesh" mesh="gripper_flange_collision_01" name="right_gripper_flange_collision_01" density="0" group="3" rgba="0.7 0.3 0.1 0" />
+                              <geom pos="0.032 0 -0.0235" quat="0.499998 -0.5 0.500002 -0.5" type="mesh" mesh="gripper_flange_collision_02" name="right_gripper_flange_collision_02" density="0" group="3" rgba="0.7 0.3 0.1 0" />
+                              <geom pos="0.0375 -2.02026e-08 -0.0235" quat="0.499998 -0.5 0.500002 -0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="gripper_base" />
+                              <geom pos="0.0375 -2.02026e-08 -0.0235" quat="0.499998 -0.5 0.500002 -0.5" type="mesh" mesh="gripper_base" />
+                              <body name="right_gripper_link1" pos="0.1733 -5.19024e-07 -0.0235005" quat="-1.27026e-06 0.707108 0.707105 -1.30815e-06">
+                                <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.477798 0.572974 -0.518028 0.418398" mass="0.025" diaginertia="7.74531e-05 7.36783e-05 5.0886e-06" />
+                                <joint name="right_gripper_joint1" pos="0 0 0" axis="0 0 1" type="slide" range="0 0.05" actuatorfrcrange="-10 10" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="gripper_link1" />
+                                <geom type="mesh" mesh="gripper_link1" />
+                              </body>
+                              <body name="right_gripper_link2" pos="0.1733 -5.19024e-07 -0.0235005" quat="0.707105 -1.30815e-06 1.30815e-06 -0.707108">
+                                <inertial pos="0.000651232 -0.049193 0.00972259" quat="0.477798 0.572974 -0.518028 0.418398" mass="0.025" diaginertia="7.74531e-05 7.36783e-05 5.0886e-06" />
+                                <joint name="right_gripper_joint2" pos="0 0 0" axis="0 0 -1" type="slide" range="-0.05 0" actuatorfrcrange="-10 10" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="gripper_link2" />
+                                <geom type="mesh" mesh="gripper_link2" />
+                              </body>
+                              <site name="right_tcp" pos=".1733 0 -.0235" size=".008" rgba="1 .5 .1 1" />
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <geom type="box" pos="0.1465 0.306 0.123392975" size=".05236 .05 .012" group="1" contype="0" conaffinity="0" density="0" rgba=".37 .41 .47 1" />
+            <geom type="capsule" fromto="0.045 0 -0.05 0.145 0.306 0.108" size=".01" group="1" contype="0" conaffinity="0" density="0" rgba=".37 .41 .47 1" />
+            <geom type="box" pos="0.1465 -0.306 0.123392975" size=".05236 .05 .012" group="1" contype="0" conaffinity="0" density="0" rgba=".37 .41 .47 1" />
+            <geom type="capsule" fromto="0.045 0 -0.05 0.145 -0.306 0.108" size=".01" group="1" contype="0" conaffinity="0" density="0" rgba=".37 .41 .47 1" />
+            <geom type="box" pos=".048 0 .025" size=".045 .05 .10" group="1" contype="0" conaffinity="0" density="0" rgba=".37 .41 .47 1" />
+            <geom type="box" pos=".0825 0 .2706" size=".008 .02 .1337" group="1" contype="0" conaffinity="0" density="0" rgba=".37 .41 .47 1" />
+          </body>
+          <inertial pos="0.10921 -0.0087718 0.52779" mass="27.261" fullinertia="1.8122 1.7779 0.28053 4.558e-05 0.014722 -4.0693e-05" />
+          <geom name="enclosure_collision" type="box" group="3" density="0" rgba=".4 .6 .8 0" pos="-.0055 0 .265" size=".36 .25 .265" />
+          <geom name="column_collision" type="box" group="3" density="0" rgba=".4 .6 .8 0" pos=".17072 0 .652" size=".04624 .085 .5755" />
+          <geom type="box" pos="-.0055 0 .265" size=".36 .25 .265" group="1" contype="0" conaffinity="0" density="0" rgba=".37 .41 .47 1" />
+          <geom type="box" pos=".17072 0 .652" size=".04624 .085 .5755" group="1" contype="0" conaffinity="0" density="0" rgba=".37 .41 .47 1" />
+        </body>
+        <inertial pos="-0.0242698272228 -0.00303080246132 0.0544267444673" mass="10" fullinertia="0.1354 0.2417 0.3085 0 0 0" />
+        <geom name="chassis_collision" type="box" group="3" density="0" rgba=".4 .6 .8 0" pos="-.0055 0 -.109" size=".36 .25 .109" />
+        <geom type="box" pos="-.0055 0 -.109" size=".36 .25 .109" group="1" contype="0" conaffinity="0" density="0" rgba=".37 .41 .47 1" />
+      </body>
+    </body>
+    <body name="shared_payload" pos="0.1681089479344482 0.05979021308252766 1.838408482667076">
+      <freejoint name="payload_free" />
+      <inertial mass="0.25" pos="0 0 0" diaginertia="0.007830000000000002 5.399999999999999e-05 0.007830000000000002" />
+      <geom name="payload_beam" type="box" size="0.018 0.30600000000000005 0.018" rgba=".13 .75 .96 1" density="0" friction=".8 .005 .0001" contype="3" conaffinity="3" />
+      <site name="left_payload_grasp" pos="0.0 0.30600000000000005 0.0" quat="-0.17985291433017886 0.07229839043802548 0.423446254429203 0.884940190949022" size=".01" rgba="1 .3 .1 1" />
+      <site name="right_payload_grasp" pos="0.0 -0.30600000000000005 0.0" quat="-0.17985291433017886 0.07229839043802548 0.423446254429203 0.884940190949022" size=".01" rgba="1 .3 .1 1" />
+    </body>
+    <body name="pickup_station" pos="0.1681089479344482 0.05979021308252766 0" euler="0 0 0">
+      <geom name="pickup_pad" type="box" pos="0 0 1.808408482667076" size="0.065 0.104 0.012" rgba="0.13 .57 .27 1" contype="2" conaffinity="2" group="1" friction=".9 .008 .001" />
+      <geom name="pickup_bracket" type="box" pos="-0.41 0 1.769408482667076" size="0.41 0.041 0.023" rgba="0.13 .57 .27 1" contype="0" conaffinity="0" group="1" friction=".9 .008 .001" />
+      <geom name="pickup_column" type="box" pos="-0.82 0 0.8852042413335379" size="0.046 0.046 0.8852042413335379" rgba="0.13 .57 .27 1" contype="0" conaffinity="0" group="1" friction=".9 .008 .001" />
+      <geom name="pickup_foot" type="box" pos="-0.82 0 0.024" size="0.144 0.15 0.024" rgba="0.13 .57 .27 1" contype="0" conaffinity="0" group="1" friction=".9 .008 .001" />
+    </body>
+    <body name="dropoff_station" pos="1.653394421502639 1.881293582519613 0" euler="0 0 1.570796326794897">
+      <geom name="dropoff_pad" type="box" pos="0 0 1.808408482667076" size="0.065 0.104 0.012" rgba="0.90 .43 .13 1" contype="2" conaffinity="2" group="1" friction=".9 .008 .001" />
+      <geom name="dropoff_bracket" type="box" pos="0.41 0 1.769408482667076" size="0.41 0.041 0.023" rgba="0.90 .43 .13 1" contype="0" conaffinity="0" group="1" friction=".9 .008 .001" />
+      <geom name="dropoff_column" type="box" pos="0.82 0 0.8852042413335379" size="0.046 0.046 0.8852042413335379" rgba="0.90 .43 .13 1" contype="0" conaffinity="0" group="1" friction=".9 .008 .001" />
+      <geom name="dropoff_foot" type="box" pos="0.82 0 0.024" size="0.144 0.15 0.024" rgba="0.90 .43 .13 1" contype="0" conaffinity="0" group="1" friction=".9 .008 .001" />
+    </body>
+    <geom name="route_marker_0" type="sphere" size=".018" pos="0 0 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_1" type="sphere" size=".018" pos="0.0653061224489796 0 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_2" type="sphere" size=".018" pos="0.1306122448979592 0 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_3" type="sphere" size=".018" pos="0.1959183673469388 0 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_4" type="sphere" size=".018" pos="0.2612244897959184 0 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_5" type="sphere" size=".018" pos="0.326530612244898 0 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_6" type="sphere" size=".018" pos="0.3918367346938776 0 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_7" type="sphere" size=".018" pos="0.4571428571428572 0 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_8" type="sphere" size=".018" pos="0.5224489795918368 0 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_9" type="sphere" size=".018" pos="0.5877551020408164 0 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_10" type="sphere" size=".018" pos="0.653061224489796 0 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_11" type="sphere" size=".018" pos="0.7183673469387756 0 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_12" type="sphere" size=".018" pos="0.7836734693877552 0 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_13" type="sphere" size=".018" pos="0.8489795918367348 0 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_14" type="sphere" size=".018" pos="0.9142857142857144 0 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_15" type="sphere" size=".018" pos="0.9795918367304112 2.711777948556446e-07 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_16" type="sphere" size=".018" pos="1.044897852492436 8.971324008673006e-05 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_17" type="sphere" size=".018" pos="1.11019905658817 0.0008241680227616321 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_18" type="sphere" size=".018" pos="1.175455851840208 0.003268246931976392 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_19" type="sphere" size=".018" pos="1.24051824580206 0.008794958253523012 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_20" type="sphere" size=".018" pos="1.305020962266267 0.01888879121568541 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_21" type="sphere" size=".018" pos="1.368290442743237 0.03495100671778761 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_22" type="sphere" size=".018" pos="1.429309754981788 0.0581054581947994 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_23" type="sphere" size=".018" pos="1.48677485203958 0.08902305990838151 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_24" type="sphere" size=".018" pos="1.539248270842036 0.1278013174442929 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_25" type="sphere" size=".018" pos="1.585383317140872 0.1739363637431287 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_26" type="sphere" size=".018" pos="1.624161574676783 0.2264097825455845 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_27" type="sphere" size=".018" pos="1.655079176390366 0.2838748796033767 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_28" type="sphere" size=".018" pos="1.678233627867376 0.3448941918419278 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_29" type="sphere" size=".018" pos="1.69429584336948 0.4081636723188964 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_30" type="sphere" size=".018" pos="1.704389676331643 0.472666388783104 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_31" type="sphere" size=".018" pos="1.70991638765319 0.5377287827449555 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_32" type="sphere" size=".018" pos="1.712360466562405 0.6029855779969943 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_33" type="sphere" size=".018" pos="1.713094921345079 0.6682867820927292 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_34" type="sphere" size=".018" pos="1.713184363407372 0.7335927978547536 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_35" type="sphere" size=".018" pos="1.713184634585167 0.7988989202994508 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_36" type="sphere" size=".018" pos="1.713184634585167 0.8642050427484302 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_37" type="sphere" size=".018" pos="1.713184634585167 0.9295111651974097 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_38" type="sphere" size=".018" pos="1.713184634585167 0.9948172876463897 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_39" type="sphere" size=".018" pos="1.713184634585167 1.060123410095369 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_40" type="sphere" size=".018" pos="1.713184634585167 1.125429532544349 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_41" type="sphere" size=".018" pos="1.713184634585167 1.190735654993328 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_42" type="sphere" size=".018" pos="1.713184634585167 1.256041777442308 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_43" type="sphere" size=".018" pos="1.713184634585167 1.321347899891288 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_44" type="sphere" size=".018" pos="1.713184634585167 1.386654022340267 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_45" type="sphere" size=".018" pos="1.713184634585167 1.451960144789247 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_46" type="sphere" size=".018" pos="1.713184634585167 1.517266267238226 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_47" type="sphere" size=".018" pos="1.713184634585167 1.582572389687206 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_48" type="sphere" size=".018" pos="1.713184634585167 1.647878512136185 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+    <geom name="route_marker_49" type="sphere" size=".018" pos="1.713184634585167 1.713184634585165 0.012" rgba=".93 .76 .25 .9" contype="0" conaffinity="0" group="1" />
+  </worldbody>
+  <contact>
+    <exclude body1="left_base_link" body2="left_link1" />
+    <exclude body1="right_base_link" body2="right_link1" />
+    <exclude body1="shared_payload" body2="left_link7" />
+    <exclude body1="shared_payload" body2="left_gripper_link1" />
+    <exclude body1="shared_payload" body2="left_gripper_link2" />
+    <exclude body1="shared_payload" body2="right_link7" />
+    <exclude body1="shared_payload" body2="right_gripper_link1" />
+    <exclude body1="shared_payload" body2="right_gripper_link2" />
+  </contact>
+  <equality>
+    <joint name="lift_hold" joint1="lifting_joint" polycoef="-0.3 0 0 0 0" active="true" solref=".004 1" solimp=".999 .999 .0001" />
+    <joint joint1="left_gripper_joint2" joint2="left_gripper_joint1" polycoef="0 -1 0 0 0" />
+    <joint joint1="right_gripper_joint2" joint2="right_gripper_joint1" polycoef="0 -1 0 0 0" />
+    <weld name="left_ideal_grasp" site1="left_tcp" site2="left_payload_grasp" solref=".03 1" solimp=".95 .99 .001" torquescale=".15" active="false" />
+    <weld name="right_ideal_grasp" site1="right_tcp" site2="right_payload_grasp" solref=".03 1" solimp=".95 .99 .001" torquescale=".15" active="false" />
+  </equality>
+  <actuator>
+    <position name="lifting_joint" joint="lifting_joint" kp="5000.0" kv="250.0" forcerange="-100 100" ctrllimited="false" />
+    <position name="left_joint1" joint="left_joint1" class="nero" kp="80" kv="5" />
+    <position name="left_joint2" joint="left_joint2" class="nero" kp="80" kv="5" />
+    <position name="left_joint3" joint="left_joint3" class="nero" kp="80" kv="5" />
+    <position name="left_joint4" joint="left_joint4" class="nero" kp="40" kv="5" />
+    <position name="left_joint5" joint="left_joint5" class="nero" kp="10" kv="1.5" />
+    <position name="left_joint6" joint="left_joint6" class="nero" kp="10" kv="1.5" />
+    <position name="left_joint7" joint="left_joint7" class="nero" kp="10" kv="1.5" />
+    <position name="left_gripper" joint="left_gripper_joint1" class="finger" kp="40" kv="5" />
+    <position name="right_joint1" joint="right_joint1" class="nero" kp="80" kv="5" />
+    <position name="right_joint2" joint="right_joint2" class="nero" kp="80" kv="5" />
+    <position name="right_joint3" joint="right_joint3" class="nero" kp="80" kv="5" />
+    <position name="right_joint4" joint="right_joint4" class="nero" kp="40" kv="5" />
+    <position name="right_joint5" joint="right_joint5" class="nero" kp="10" kv="1.5" />
+    <position name="right_joint6" joint="right_joint6" class="nero" kp="10" kv="1.5" />
+    <position name="right_joint7" joint="right_joint7" class="nero" kp="10" kv="1.5" />
+    <position name="right_gripper" joint="right_gripper_joint1" class="finger" kp="40" kv="5" />
+    <position name="drive_x" joint="drive_x" kp="18000" kv="2400" ctrllimited="false" forcerange="-600 600" />
+    <position name="drive_y" joint="drive_y" kp="18000" kv="2400" ctrllimited="false" forcerange="-600 600" />
+    <position name="drive_yaw" joint="drive_yaw" kp="12000" kv="1000" ctrllimited="false" forcerange="-300 300" />
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0 0 0 -0.3 1.329397911266076 -0.7488389464482066 -0.2535987890809144 1.231307625667616 1.813677961405798 0.2684753957792398 -0.8331686315250452 0 0 1.329397911266076 -0.7488389464482066 -0.2535987890809144 1.231307625667616 1.813677961405798 0.2684753957792398 -0.8331686315250452 0 0 0.1681089479344482 0.05979021308252766 1.838408482667076 1 0 0 0" ctrl="-0.3 1.329397911266076 -0.7488389464482066 -0.2535987890809144 1.231307625667616 1.813677961405798 0.2684753957792398 -0.8331686315250452 0 1.329397911266076 -0.7488389464482066 -0.2535987890809144 1.231307625667616 1.813677961405798 0.2684753957792398 -0.8331686315250452 0 0 0 0" />
+  </keyframe>
+</mujoco>

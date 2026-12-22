@@ -33,6 +33,8 @@ MuJoCo 原生 600 mm、780 A、780 B 三种升降方案的**共用黄金区间�
 
 [工作空间分析](sim_reports/workspace_height_report.md) · [仿真扫描数据（JSON）](sim_reports/sim_verify/sim_sweep_results.json) · [夹爪与料盘设计](sim_reports/gripper_tray_design.md) · [设计图](sim_reports/design_blueprint.svg) · [指爪对（STL）](sim_reports/gripper_finger_pair_v1.stl) · [手柄（STL）](sim_reports/tray_handle_v1.stl)
 
+**机器人本体模型源文件**：[nero.urdf](robot_model/nero.urdf) · [tools.json](robot_model/tools.json) · [scene_mobile.xml（MuJoCo 整机）](robot_model/nero-mobile-manipulation/scene_mobile.xml) · [models 网格目录（32 个文件）](robot_model/nero-mobile-manipulation/models)
+
 ## 图示
 
 | A02 七列检测柜 | A01 铝型材机架与角码节点 |
