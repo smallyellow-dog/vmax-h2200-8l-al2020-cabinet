@@ -1,0 +1,4 @@
+~$*.SLD*
+*.tmp
+.DS_Store
+Thumbs.db

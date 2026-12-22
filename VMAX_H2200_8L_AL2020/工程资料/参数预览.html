@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>VMAX H2200 · AL2020 八层柜参数预览</title>
+<style>
+*{box-sizing:border-box}
+body{--ink:#183044;--muted:#536f7f;--teal:#027879;--line:#d7e3e8;font:15px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header,footer,.tools,.actions,nav button{display:flex;align-items:center}
+header,footer{gap:8px 24px;justify-content:space-between;flex-wrap:wrap;padding:12px 24px}
+header{background:#183044;color:white;border-bottom:4px solid #16bdb6}
+h1,h2,p{margin:0}h1{font-size:21px}h1 b{letter-spacing:.08em;color:#5de1d5;margin-right:16px}
+header p{font-size:13px;color:#d9e7ef}
+main{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:0}
+nav{overflow:auto;padding:6px 14px 16px;border-right:1px solid var(--line)}
+h3{font-size:12px;color:var(--muted);margin:12px 10px 5px}
+button,select{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:white;padding:5px 11px}
+button:hover,button:focus-visible{background:#eef6f7;border-color:#99bebb}
+nav button{border-color:transparent;width:100%;gap:13px;font-size:14px;padding:7px 10px;text-align:left}
+nav b{font:600 13px monospace;color:var(--teal)}
+nav button[aria-current=true]{background:#dcf3f1;font-weight:600;color:#035a5c}
+section{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.tools,.actions{gap:8px}.tools{justify-content:space-between;padding:10px 20px;flex-wrap:wrap}
+h2{font-size:18px}.actions{font-size:14px}.actions span{font-size:13px;font-variant-numeric:tabular-nums}
+#stage{position:relative;overflow:auto;min-height:0;background:#edf3f6;display:grid;align-items:safe center;justify-items:safe center}
+#photo{display:block;cursor:zoom-in;box-shadow:0 2px 18px #19334917;user-select:none;touch-action:pan-x pan-y pinch-zoom}
+#photo.large{cursor:grab}#photo.large:active{cursor:grabbing}
+#note{padding:11px 22px;min-height:4.6em;display:grid;align-content:center;font-size:14px}
+footer{padding-block:9px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer b{color:var(--ink);margin-right:12px}footer strong{color:var(--teal)}#pick{display:none}
+@media(max-width:900px){footer{gap:1px;padding:7px 12px}.tools{padding:7px 11px}}
+@media(max-width:720px){
+header{gap:2px;padding:9px 12px}header p{font-size:11px}h1{font-size:17px}h1 b{margin-right:10px}
+main{display:block}nav,h2{display:none}section{height:100%}#pick{display:block;min-width:0;max-width:100%;font-size:13px}
+.actions{gap:4px;font-size:12px}.actions button{padding:5px 7px}#note{padding:9px 12px;font-size:13px;min-height:6em}footer{font-size:12px}}
+</style>
+<header><h1><b>VMAX</b>H2200 · AL2020 八层柜参数预览</h1>
+<p>静态图册，不含动态仿真，不代表 SOLIDWORKS 配合或干涉验证结果。</p></header>
+<main>
+<nav id="menu" aria-label="参数预览目录"></nav>
+<section>
+<div class="tools"><h2 id="title"></h2><select id="pick" aria-label="选择参数预览图"></select>
+<div class="actions"><button id="prev" aria-label="上一张" title="上一张（←）">←</button>
+<span id="page"></span><button id="next" aria-label="下一张" title="下一张（→）">→</button>
+<button id="zoom">放大</button></div></div>
+<div id="stage"><img id="photo" draggable="false" alt="参数预览" title="点击放大，再次点击复原。放大后可拖动查看静态图。"></div>
+<p id="note" role="status"></p>
+</section>
+</main>
+<footer><div><b>单位 mm</b>净高 <strong>68</strong>　板厚 <strong>12</strong>　层距 <strong>80</strong>　抬升后余量 <strong>2</strong></div>
+<div><b>承载面标高</b>1360 / 1440 / 1520 / 1600 / 1680 / 1760 / 1840 / 1920</div></footer>
+<script>
+const pages=[["铝型材机架", "A01", "机架与角码节点特写", "A01_2020 铝型材机架与角码节点特写_参数预览.png", "放大查看 2020 铝型材断面、压铸角码、外侧加强板、柜体固定耳与调节脚座。局部图隐藏了部分遮挡件。", 2616, 1692], ["整柜", "A02", "七列检测柜", "A02_总览_参数预览.png", "7 列 × 8 层，共 56 格。落座外形 2373 × 349.5 × 2200 mm，宽度包含两端封板。", 2100, 2275], ["整柜", "A03", "十六列产线柜", "A03_总览_参数预览.png", "16 列 × 8 层，共 128 格。落座外形 5406 × 349.5 × 2200 mm，配两块 XC64 主板。", 2860, 1685], ["双列十六格取盘演示", "A01", "01_落座", "A01_总览_参数预览.png", "示例料盘位于 02、09、11 格。左列第 2 层承载面标高 1440 mm，料盘含脚高 50 mm，顶部余量 18 mm。", 1210, 2405], ["双列十六格取盘演示", "A01", "02_抬升16", "A01_抬升_参数预览.png", "02 格料盘竖直抬升 16 mm。盘底标高 1456 mm，盘顶 1506 mm，上层板底 1508 mm，名义余量 2 mm。", 1860, 1265], ["双列十六格取盘演示", "A01", "03_抽出220", "A01_抽出_参数预览.png", "保持抬升 16 mm，向柜前抽出 220 mm。盘心从 Z = −102 移到 +118 mm，盘后缘越过格口基准面 32 mm。", 1860, 1645], ["双列十六格取盘演示", "A01", "04_手动抽拉", "A01_手动抽拉_参数预览.png", "图示为手动抽拉配置的初始位置，保持抬升 16 mm，向前抽出 167 mm。图册仅展示静态位置，无法拖动模型。", 1860, 1405], ["双列十六格取盘演示", "A01", "后部检修", "A01_后部检修_参数预览.png", "隐藏检修后盖与顶箱散热板，查看 XC64、上位机、每列四条分线槽和八组双路过线窗。", 1700, 1955], ["部件", "S10", "传感层", "S10_传感层_参数预览.png", "托板、读架、霍尔座和侧梁组成 12 mm 传感层。读窗与托板齐平，护口中心位于承载面下方 6 mm。", 1720, 1385], ["部件", "T10", "四脚占位料盘", "T10_料盘_参数预览.png", "占位盘外形 280 × 172 × 50 mm。替换时需重新核对底脚、磁靶、标签位置和取盘间隙。", 1720, 1385], ["尺寸图", "A01", "双列十六格", "A01_尺寸示意.png", "落座外形 688 × 349.5 × 2200 mm。尺寸图提供正视、侧视和 02 格取盘剖面。", 2024, 1620], ["尺寸图", "A02", "七列八层", "A02_尺寸示意.png", "落座外形 2373 × 349.5 × 2200 mm。首层板底 1348 mm，顶板上表面 2000 mm，电气顶箱高 200 mm。", 2900, 1620], ["尺寸图", "A03", "十六列八层", "A03_尺寸示意.png", "落座外形 5406 × 349.5 × 2200 mm。列距 337 mm，层距 80 mm，各列标高相同。", 4478, 1620]];
+const byId=id=>document.getElementById(id);
+const stage=byId('stage'),photo=byId('photo'),pick=byId('pick'),menu=byId('menu');
+let idx=0, large=false, start=null, dragged=false;
+let group='', options;
+const buttons=pages.map(([g,code,label],i)=>{
+  if(g!==group){
+    group=g;
+    const header=document.createElement('h3');header.textContent=g;menu.append(header);
+    options=document.createElement('optgroup');options.label=g;pick.append(options);
+  }
+  const btn=document.createElement('button'),tag=document.createElement('b');
+  tag.textContent=code;btn.append(tag,label);btn.onclick=()=>show(i);menu.append(btn);
+  options.append(new Option(code+'  '+label,i));return btn;
+});
+function fit(x=.5,y=.5){
+  const [w,h]=pages[idx].slice(-2);
+  const ratio=Math.max(.02,Math.min((stage.clientWidth-12)/w,(stage.clientHeight-12)/h));
+  const k=large?Math.max(1,ratio*2.5):ratio;
+  photo.width=Math.floor(w*k);photo.height=Math.floor(h*k);
+  photo.classList.toggle('large',large);
+  stage.scrollTo(x*photo.width-stage.clientWidth/2,y*photo.height-stage.clientHeight/2);
+  byId('zoom').textContent=large?'适应窗口':'放大';
+}
+function show(i){
+  idx=(i+pages.length)%pages.length;large=false;
+  const [group,code,label,file,note]=pages[idx];
+  photo.alt=code+' '+label+' · 参数预览';photo.src=file;
+  byId('title').textContent=code+'　'+label;
+  byId('note').textContent=note;
+  byId('page').textContent=String(idx+1).padStart(2,'0')+' / '+pages.length;
+  buttons.forEach((b,j)=>b.setAttribute('aria-current',j===idx));
+  buttons[idx].scrollIntoView({block:'nearest'});
+  pick.value=idx;fit();
+}
+photo.onerror=()=>{byId('note').textContent='未能读取 '+pages[idx][3]+'，请将图册和配套 PNG 放在同一目录中。'};
+byId('zoom').onclick=()=>{large=!large;fit()};
+photo.onclick=e=>{if(dragged)return;large=!large;fit(e.offsetX/photo.width,e.offsetY/photo.height)};
+photo.onpointerdown=e=>{
+  dragged=false;
+  if(!large||e.pointerType==='touch')return;
+  start=[e.clientX,e.clientY,stage.scrollLeft,stage.scrollTop];photo.setPointerCapture(e.pointerId);
+};
+photo.onpointermove=e=>{
+  if(!start)return;
+  const dx=e.clientX-start[0],dy=e.clientY-start[1];
+  if(Math.abs(dx)+Math.abs(dy)>4)dragged=true;
+  if(dragged)stage.scrollTo(start[2]-dx,start[3]-dy);
+};
+photo.onpointerup=photo.onpointercancel=()=>{start=null};
+pick.onchange=()=>show(Number(pick.value));
+byId('prev').onclick=()=>show(idx-1);byId('next').onclick=()=>show(idx+1);
+window.onkeydown=e=>{
+  if(e.target===pick||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(idx+(e.key==='ArrowLeft'?-1:1))}
+  if(e.key==='Escape'){large=false;fit()}
+};
+window.onresize=()=>{large=false;fit()};
+show(0);
+</script></html>
